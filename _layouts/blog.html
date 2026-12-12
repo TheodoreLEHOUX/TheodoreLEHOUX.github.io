@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>{{ page.title }} | Theodore's Notes</title>
+  <meta name="description" content="{{ page.excerpt }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+  {% include nav.html %}
+  <main class="article-main">
+    <article class="article-shell">
+      <a class="back-link" href="{{ '/' | relative_url }}#writing"><span aria-hidden="true">←</span> Back to all writing</a>
+      <header class="article-heading">
+        <div class="post-meta">
+          <span>{{ page.category | default: "Journal" }}</span>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+        </div>
+        <h1>{{ page.title }}</h1>
+        <p class="article-deck">{{ page.excerpt }}</p>
+      </header>
+      <img class="article-cover" src="{{ page.cover }}" alt="{{ page.cover_alt | default: page.title }}">
+      <div class="article-content">
+        {{ content }}
+      </div>
+    </article>
+  </main>
+  {% include footer.html %}
+</body>
+</html>
