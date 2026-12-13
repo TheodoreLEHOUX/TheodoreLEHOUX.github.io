@@ -1,0 +1,16 @@
+title: Theodore's Notes
+description: Thoughts on things I'm learning, making, and noticing along the way
+url: https://theooododo.github.io
+baseurl: ""
+permalink: /:categories/:title/
+
+defaults:
+  - scope:
+      path: pages
+    values:
+      layout: blog
+
+collections:
+  pages:
+    output: true
+    permalink: /pages/:title/

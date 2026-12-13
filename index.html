@@ -32,7 +32,7 @@
 
     <section class="writing-section" id="writing" aria-labelledby="writing-title">
       <div class="page-width">
-        {% assign blog_pages = site.pages | where_exp: "item", "item.path contains 'pages/'" | sort: "date" | reverse %}
+        {% assign blog_pages = site.pages | where_exp: "item", "item.path contains '/pages/'" | sort: "date" | reverse %}
         <div class="section-heading">
           <div>
             <p class="eyebrow">The archive</p>
